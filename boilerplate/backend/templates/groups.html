@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Gruppenphase - WM 2026{% endblock %}
+
+{% block content %}
+<section>
+    <h2>Gruppenphase</h2>
+    <p class="section-description">
+        Die <strong>48 Teams</strong> sind in <strong>12 Gruppen</strong> (A-L) aufgeteilt.
+        Die besten <strong>2 Teams</strong> jeder Gruppe sowie die <strong>8 besten Gruppendritten</strong> 
+        qualifizieren sich für das <strong>Sechzehntelfinale</strong>.
+    </p>
+
+    <!-- TODO: Gruppenphase-Implementierung -->
+    <div class="todo-note">
+        <h3>🚧 TODO: Gruppenphase implementieren</h3>
+        <p>Hier soll die Gruppenphase angezeigt werden. Implementiert folgende Schritte:</p>
+        
+        <ol style="text-align: left; max-width: 700px; margin: 1rem auto;">
+            <li><strong>Backend (app.py):</strong>
+                <ul>
+                    <li>Route <code>@app.route('/groups')</code> aktivieren</li>
+                    <li>Gruppen-Daten laden (aus DB oder Mock-Daten)</li>
+                    <li>Daten an Template übergeben: <code>render_template('groups.html', groups=groups_data)</code></li>
+                </ul>
+            </li>
+            
+            <li><strong>Template (groups.html):</strong>
+                <ul>
+                    <li>Jinja2-Loop über alle Gruppen: <code>{% raw %}{% for group in groups %}{% endraw %}</code></li>
+                    <li>Für jede Gruppe: Teams mit Punkten/Toren anzeigen</li>
+                    <li>Qualifizierte Teams hervorheben</li>
+                </ul>
+            </li>
+            
+            <li><strong>Styling (style.css):</strong>
+                <ul>
+                    <li>CSS müsst ihr selbst schreiben - überlegt euch sinnvolle Klassennamen!</li>
+                    <li>Grid-Layout für Gruppen-Karten</li>
+                    <li>Tabellen-Styling für Team-Listen</li>
+                </ul>
+            </li>
+        </ol>
+
+        <p><strong>Beispiel-Datenstruktur:</strong></p>
+        <pre style="background: rgba(0,0,0,0.1); padding: 1rem; border-radius: 8px; text-align: left; max-width: 700px; margin: 1rem auto; overflow-x: auto;"><code>groups_data = [
+    {
+        'name': 'Gruppe A',
+        'teams': [
+            {'name': 'Deutschland', 'points': 6, 'goals_for': 5, 'goals_against': 2},
+            {'name': 'Spanien', 'points': 4, 'goals_for': 4, 'goals_against': 3},
+            ...
+        ]
+    },
+    ...
+]</code></pre>
+
+        <p><strong>Hinweise:</strong></p>
+        <ul style="text-align: left; max-width: 600px; margin: 1rem auto;">
+            <li>Startet mit Mock-Daten im Backend (einfacher als DB)</li>
+            <li>Echte WM 2026 Gruppen: <a href="https://de.wikipedia.org/wiki/Fußball-Weltmeisterschaft_2026" target="_blank">Wikipedia</a></li>
+            <li>Sortierung: Nach Punkten, dann Tordifferenz</li>
+            <li>Siehe <code>index.html</code> für Jinja2-Syntax-Beispiele</li>
+        </ul>
+    </div>
+</section>
+{% endblock %}

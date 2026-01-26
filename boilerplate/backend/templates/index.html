@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} - WM 2026{% endblock %}
+
+{% block content %}
+<section>
+    <h2>Teilnehmende Teams</h2>
+    <p class="section-description">
+        An der WM 2026 nehmen <strong>{{ team_count }} Teams</strong> teil.
+        Die Teams sind in <strong>12 Gruppen</strong> aufgeteilt.
+        Die besten Teams qualifizieren sich für das <strong>Sechzehntelfinale</strong>.
+    </p>
+
+    <div id="teams-list">
+        {% for team in teams %}
+        <div class="team-card">
+            <img src="https://flagcdn.com/w80/{{ team.flag_code }}.png" 
+                 alt="{{ team.name }}" 
+                 onerror="this.src='https://via.placeholder.com/80x60?text={{ team.code }}'">
+            <h3>{{ team.name }}</h3>
+            <p class="team-code">{{ team.code }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

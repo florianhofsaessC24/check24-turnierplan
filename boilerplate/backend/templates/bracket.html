@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Turnierbaum - WM 2026{% endblock %}
+
+{% block content %}
+<section>
+    <h2>K.O.-Runden Turnierbaum</h2>
+    <p class="section-description">
+        Der Turnierbaum zeigt alle <strong>5 K.O.-Runden</strong>:
+        <strong>Sechzehntelfinale</strong> (16 Spiele) → 
+        <strong>Achtelfinale</strong> (8 Spiele) → 
+        <strong>Viertelfinale</strong> (4 Spiele) → 
+        <strong>Halbfinale</strong> (2 Spiele) → 
+        <strong>Finale</strong> (1 Spiel)
+    </p>
+
+    <!-- TODO: Turnierbaum-Implementierung -->
+    <div class="todo-note">
+        <h3>🚧 TODO: Turnierbaum implementieren</h3>
+        <p>Hier soll der komplette K.O.-Turnierbaum angezeigt werden. Implementiert folgende Schritte:</p>
+        
+        <ol style="text-align: left; max-width: 700px; margin: 1rem auto;">
+            <li><strong>Backend (app.py):</strong>
+                <ul>
+                    <li>Route <code>@app.route('/bracket')</code> aktivieren</li>
+                    <li>Alle Matches aus DB laden (mit JOINs für Teams und Results)</li>
+                    <li>Matches nach Runden gruppieren: <code>rounds = {'sechzehntelfinale': [...], 'achtelfinale': [...], ...}</code></li>
+                    <li>Daten an Template übergeben: <code>render_template('bracket.html', rounds=rounds)</code></li>
+                </ul>
+            </li>
+            
+            <li><strong>Template (bracket.html):</strong>
+                <ul>
+                    <li>Jinja2-Loop über alle Runden: <code>{% raw %}{% for round_name, matches in rounds.items() %}{% endraw %}</code></li>
+                    <li>Für jede Runde: Alle Matches anzeigen</li>
+                    <li>Teams ohne Gegner als "TBD" (To Be Determined) anzeigen</li>
+                    <li>Ergebnisse anzeigen (falls vorhanden)</li>
+                    <li>Gewinner hervorheben</li>
+                </ul>
+            </li>
+            
+            <li><strong>Styling (style.css):</strong>
+                <ul>
+                    <li>CSS müsst ihr selbst schreiben - überlegt euch sinnvolle Klassennamen!</li>
+                    <li>Horizontal angeordnete Runden (Flexbox oder Grid)</li>
+                    <li>Match-Karten mit Team-Zeilen</li>
+                    <li>Verbindungslinien zwischen Runden (optional, fortgeschritten)</li>
+                </ul>
+            </li>
+        </ol>
+
+        <p><strong>Beispiel SQL-Query:</strong></p>
+        <pre style="background: rgba(0,0,0,0.1); padding: 1rem; border-radius: 8px; text-align: left; max-width: 700px; margin: 1rem auto; overflow-x: auto;"><code>SELECT 
+    m.id, m.round, m.match_order,
+    t1.name as team1_name, t1.code as team1_code,
+    t2.name as team2_name, t2.code as team2_code,
+    r.team1_goals, r.team2_goals,
+    m.winner_id
+FROM matches m
+LEFT JOIN teams t1 ON m.team1_id = t1.id
+LEFT JOIN teams t2 ON m.team2_id = t2.id
+LEFT JOIN results r ON m.id = r.match_id
+WHERE m.round IN ('sechzehntelfinale', 'achtelfinale', 'viertelfinale', 'halbfinale', 'finale')
+ORDER BY 
+    CASE m.round
+        WHEN 'sechzehntelfinale' THEN 1
+        WHEN 'achtelfinale' THEN 2
+        WHEN 'viertelfinale' THEN 3
+        WHEN 'halbfinale' THEN 4
+        WHEN 'finale' THEN 5
+    END,
+    m.match_order</code></pre>
+
+        <p><strong>Hinweise:</strong></p>
+        <ul style="text-align: left; max-width: 600px; margin: 1rem auto;">
+            <li>Siehe <code>matches.html</code> für Spiel-Anzeige als Beispiel</li>
+            <li>Nutzt Jinja2-Filter: <code>{% raw %}{{ team1_name|default('TBD') }}{% endraw %}</code></li>
+            <li>Conditional Rendering: <code>{% raw %}{% if team1_goals is not none %}{% endraw %}</code></li>
+            <li>API-Dokumentation: <code>docs/API.md</code></li>
+        </ul>
+    </div>
+</section>
+{% endblock %}

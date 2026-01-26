@@ -1,0 +1,128 @@
+# WM-Turnierbaum - Git Ignore
+# ============================
+#
+# Diese Datei definiert welche Dateien und Ordner von Git ignoriert werden.
+# Mehr Infos: https://git-scm.com/docs/gitignore
+
+
+# ===================
+# Python
+# ===================
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+venv/
+env/
+.venv/
+.env/
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+
+# PyInstaller
+*.manifest
+*.spec
+
+
+# ===================
+# Database
+# ===================
+
+# SQLite Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Database backups
+*.sql.bak
+
+
+# ===================
+# IDE / Editor
+# ===================
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# JetBrains (PyCharm, IntelliJ)
+.idea/
+*.iml
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Sublime Text
+*.sublime-workspace
+*.sublime-project
+
+
+# ===================
+# Operating System
+# ===================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Linux
+*~
+
+
+# ===================
+# Logs
+# ===================
+
+*.log
+logs/
+
+
+# ===================
+# Temporary files
+# ===================
+
+*.tmp
+*.temp
+.cache/
+
+
+# ===================
+# Environment Variables
+# ===================
+
+# Environment files (may contain secrets)
+.env
+.env.local
+.env.*.local
+*.env
+
+
+# ===================
+# Test / Coverage
+# ===================
+
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+
+# ===================
+# Project-specific
+# ===================
+
+# Nichts projektspezifisches zu ignorieren (noch)

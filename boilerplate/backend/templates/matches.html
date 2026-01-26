@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block title %}Spiele - WM 2026{% endblock %}
+
+{% block content %}
+<section>
+    <h2>Alle Spiele</h2>
+    <p class="section-description">
+        Übersicht aller Spiele von der <strong>Gruppenphase</strong> bis zum <strong>Finale</strong>.
+        Hier können Ergebnisse eingetragen werden.
+    </p>
+
+    <!-- Filter -->
+    <div style="margin-bottom: 2rem;">
+        <label for="round-filter" style="font-weight: 600; margin-right: 0.5rem;">Runde filtern:</label>
+        <select id="round-filter" style="padding: 0.5rem; border-radius: 4px; border: 2px solid #e5e7eb;">
+            <option value="">Alle Runden</option>
+            <option value="gruppenphase">Gruppenphase</option>
+            <option value="sechzehntelfinale">Sechzehntelfinale</option>
+            <option value="achtelfinale">Achtelfinale</option>
+            <option value="viertelfinale">Viertelfinale</option>
+            <option value="halbfinale">Halbfinale</option>
+            <option value="finale">Finale</option>
+        </select>
+    </div>
+
+    <!-- TODO: Spiele-Liste-Implementierung -->
+    <div class="todo-note">
+        <h3>🚧 TODO: Spiele-Liste implementieren</h3>
+        <p>Hier sollen alle Spiele angezeigt werden. Implementiert folgende Schritte:</p>
+        
+        <ol style="text-align: left; max-width: 700px; margin: 1rem auto;">
+            <li><strong>Backend (app.py):</strong>
+                <ul>
+                    <li>Route <code>@app.route('/matches')</code> aktivieren</li>
+                    <li>Alle Matches aus DB laden (mit JOINs)</li>
+                    <li>Optional: Filter nach Runde (<code>request.args.get('round')</code>)</li>
+                    <li>Daten an Template übergeben: <code>render_template('matches.html', matches=matches)</code></li>
+                </ul>
+            </li>
+            
+            <li><strong>Template (matches.html):</strong>
+                <ul>
+                    <li>Jinja2-Loop über alle Matches: <code>{% raw %}{% for match in matches %}{% endraw %}</code></li>
+                    <li>Match-Karte mit Teams, Ergebnis, Datum anzeigen</li>
+                    <li>Button "Ergebnis eintragen" (öffnet Modal)</li>
+                    <li>Bereits eingetragene Ergebnisse anzeigen</li>
+                </ul>
+            </li>
+            
+            <li><strong>JavaScript (matches.js):</strong>
+                <ul>
+                    <li>Filter-Dropdown: Seite neu laden mit Query-Parameter</li>
+                    <li>Modal öffnen/schließen</li>
+                    <li>AJAX-Request für Ergebnis-Eingabe (POST zu <code>/api/matches/&lt;id&gt;/result</code>)</li>
+                    <li>Seite nach erfolgreichem Submit neu laden</li>
+                </ul>
+            </li>
+            
+            <li><strong>Styling (style.css):</strong>
+                <ul>
+                    <li>CSS müsst ihr selbst schreiben - überlegt euch sinnvolle Klassennamen!</li>
+                    <li>Match-Karten-Layout</li>
+                    <li>Modal-Overlay und Modal-Content</li>
+                    <li>Button-Styling</li>
+                </ul>
+            </li>
+        </ol>
+
+        <p><strong>Beispiel Match-Karte (Jinja2):</strong></p>
+        <pre style="background: rgba(0,0,0,0.1); padding: 1rem; border-radius: 8px; text-align: left; max-width: 700px; margin: 1rem auto; overflow-x: auto;"><code>{% raw %}{% for match in matches %}
+<div class="match-card">
+    <div class="match-header">
+        <span class="round-badge">{{ match.round|upper }}</span>
+        <span class="match-date">{{ match.date }}</span>
+    </div>
+    <div class="match-teams">
+        <div class="team">
+            <span>{{ match.team1_name|default('TBD') }}</span>
+            {% if match.team1_goals is not none %}
+                <strong>{{ match.team1_goals }}</strong>
+            {% endif %}
+        </div>
+        <div class="team">
+            <span>{{ match.team2_name|default('TBD') }}</span>
+            {% if match.team2_goals is not none %}
+                <strong>{{ match.team2_goals }}</strong>
+            {% endif %}
+        </div>
+    </div>
+    {% if match.team1_goals is none %}
+        <button onclick="openModal({{ match.id }})">Ergebnis eintragen</button>
+    {% endif %}
+</div>
+{% endfor %}{% endraw %}</code></pre>
+
+        <p><strong>Hinweise:</strong></p>
+        <ul style="text-align: left; max-width: 600px; margin: 1rem auto;">
+            <li>Modal-HTML ist bereits unten vorbereitet</li>
+            <li>JavaScript für AJAX: <code>fetch('/api/matches/' + id + '/result', {method: 'POST', ...})</code></li>
+            <li>Siehe <code>index.html</code> für Jinja2-Syntax</li>
+        </ul>
+    </div>
+</section>
+
+<!-- Modal für Ergebnis-Eingabe -->
+<div id="result-modal" class="modal hidden">
+    <div class="modal-overlay" onclick="closeModal()"></div>
+    <div class="modal-content">
+        <h3>Ergebnis eintragen</h3>
+        <form id="result-form">
+            <input type="hidden" id="match-id" name="match_id">
+            
+            <div class="match-info">
+                <div class="team-input">
+                    <label id="team1-label">Team 1</label>
+                    <input type="number" id="team1-goals" name="team1_goals" min="0" required>
+                </div>
+                
+                <div class="team-input">
+                    <label id="team2-label">Team 2</label>
+                    <input type="number" id="team2-goals" name="team2_goals" min="0" required>
+                </div>
+            </div>
+            
+            <div class="modal-actions">
+                <button type="button" onclick="closeModal()">Abbrechen</button>
+                <button type="submit">Speichern</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/matches.js') }}"></script>
+{% endblock %}

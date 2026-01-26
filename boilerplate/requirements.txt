@@ -1,0 +1,16 @@
+# WM-Turnierbaum - Python Dependencies
+# =====================================
+#
+# Installation:
+#   pip install -r requirements.txt
+#
+# Diese Datei enthält alle Python-Pakete die für das Backend benötigt werden.
+
+# Flask - Web-Framework
+# https://flask.palletsprojects.com/
+flask==3.0.0
+
+# Flask-CORS - Cross-Origin Resource Sharing
+# Ermöglicht dem Frontend (index.html) Zugriff auf die API
+# https://flask-cors.readthedocs.io/
+flask-cors==4.0.0
